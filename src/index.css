@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --dm-bg: #F6F6F3;
+    --dm-sidebar: #EFEFEA;
+    --dm-card: #FFFFFF;
+    --dm-surface-hover: #E7E8E1;
+    --dm-border: #E2E3DC;
+    --dm-border-hover: #C8CBC0;
+    --dm-text-primary: #161915;
+    --dm-text-secondary: #5C6159;
+    --dm-accent: #C3E88D;
+    --dm-accent-ink: #141812;
+    --dm-accent-text: #446119;
+    --dm-accent-soft: rgba(195, 232, 141, 0.28);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --dm-bg: #101210;
+    --dm-sidebar: #171A17;
+    --dm-card: #1C211D;
+    --dm-surface-hover: #232924;
+    --dm-border: #262C27;
+    --dm-border-hover: #3B453D;
+    --dm-text-primary: #F0F2EC;
+    --dm-text-secondary: #9CA49B;
+    --dm-accent: #C3E88D;
+    --dm-accent-ink: #101210;
+    --dm-accent-text: #C3E88D;
+    --dm-accent-soft: rgba(195, 232, 141, 0.13);
+  }
+
+  html {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--dm-bg);
+    color: var(--dm-text-primary);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--dm-bg);
+    color: var(--dm-text-primary);
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  /* Ensure native date-picker calendar icon is crisp and visible in both themes */
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.78;
+    transition: opacity 150ms ease;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
+  /* Accessible keyboard focus indicator across both themes */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--dm-accent-text);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transform: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .dm-card-hover {
+    @apply transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-10px_rgba(0,0,0,0.14)] dark:hover:shadow-[0_10px_24px_-10px_rgba(0,0,0,0.5)];
+  }
+
+  .dm-card-hover:hover {
+    border-color: rgba(195, 232, 141, 0.45);
+  }
+
+  .dm-btn-primary {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md bg-dm-accent px-4 py-2 text-sm font-medium text-dm-accent-ink transition-all duration-150 hover:brightness-95 active:translate-y-px active:brightness-90 disabled:pointer-events-none disabled:opacity-50 sm:min-h-[38px];
+  }
+
+  .dm-btn-secondary {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md border border-dm-border bg-dm-bg px-4 py-2 text-sm font-medium text-dm-text transition-colors duration-150 hover:border-[color:var(--dm-border-hover)] hover:bg-dm-hover active:brightness-95 disabled:pointer-events-none disabled:opacity-50 sm:min-h-[38px];
+  }
+}
