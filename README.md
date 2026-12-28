@@ -35,15 +35,17 @@ Daymark is a modern, distraction-free personal productivity workspace designed w
 
 ## Screenshots
 
-> Replace these placeholders with actual screenshots before publishing your release.
+### Dashboard (Modern Dark)
+![Daymark Dashboard](./docs/screenshots/dashboard.png)
 
-| Dashboard (Modern Dark) | My Tasks |
-| :---: | :---: |
-| ![Daymark Dashboard](./docs/screenshots/dashboard.png) | ![Daymark Tasks](./docs/screenshots/tasks.png) |
+### My Tasks
+![Daymark My Tasks](./docs/screenshots/tasks.png)
 
-| Pomodoro Timer | Productivity Analytics |
-| :---: | :---: |
-| ![Daymark Timer](./docs/screenshots/timer.png) | ![Daymark Analytics](./docs/screenshots/analytics.png) |
+### Pomodoro Timer
+![Daymark Pomodoro Timer](./docs/screenshots/timer.png)
+
+### Productivity Analytics
+![Daymark Productivity Analytics](./docs/screenshots/analytics.png)
 
 ---
 
@@ -57,8 +59,8 @@ Daymark is a modern, distraction-free personal productivity workspace designed w
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/daymark.git
-cd daymark
+git clone https://github.com/gauravk032002/Daymark.git
+cd Daymark
 
 # 2. Install dependencies
 npm install
