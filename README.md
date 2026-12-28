@@ -8,6 +8,12 @@ Daymark is a modern, distraction-free personal productivity workspace designed w
 
 ---
 
+## Live Demo
+
+Try Daymark live: **[https://daymark-five-wine.vercel.app/](https://daymark-five-wine.vercel.app/)**
+
+---
+
 ## Key Features
 
 - **Dashboard (`/`)**: Time-of-day greeting, daily productivity pulse strip, Focus Studio timer controls, scannable Today's Tasks checklist with inline completion, Daily Goals progress meters, Weekly Productivity bar chart, and Recent Sessions timeline.
