@@ -89,14 +89,26 @@ npm run dev
 ## Project Folder Structure
 
 ```text
+├── .gitignore
+├── ARCHITECTURE.md
+├── DEVELOPMENT_ROADMAP.md
+├── FEATURE_SPECIFICATION.md
+├── LICENSE
+├── PRD.md
+├── README.md
 ├── index.html
+├── package-lock.json
 ├── package.json
 ├── postcss.config.js
 ├── tailwind.config.js
 ├── vercel.json
 ├── vite.config.js
-├── .gitignore
-├── README.md
+├── docs/
+│   └── screenshots/
+│       ├── analytics.png
+│       ├── dashboard.png
+│       ├── tasks.png
+│       └── timer.png
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx
@@ -117,8 +129,7 @@ npm run dev
 │   │       ├── Card.jsx
 │   │       ├── ConfirmModal.jsx
 │   │       ├── EmptyState.jsx
-│   │       ├── ProgressBar.jsx
-│   │       └── StatCard.jsx
+│   │       └── ProgressBar.jsx
 │   ├── context/
 │   │   ├── AppContext.jsx
 │   │   └── TimerContext.jsx
@@ -145,3 +156,30 @@ npm run dev
     ├── storage.test.js
     └── taskUtils.test.js
 ```
+
+---
+
+## Documentation
+
+Planning and architecture documents are available in the repository root:
+
+- [Product Requirements Document (PRD)](./PRD.md)
+- [Feature Specification](./FEATURE_SPECIFICATION.md)
+- [Architecture Specification](./ARCHITECTURE.md)
+- [Development Roadmap](./DEVELOPMENT_ROADMAP.md)
+
+---
+
+## Known Limitations
+
+- Application data is stored in browser `localStorage`.
+- Saved data is specific to the current browser and device.
+- Clearing browser site data will erase saved tasks, daily goals, focus history, and preferences.
+- There is currently no user account system or cloud synchronization.
+- Loading the `Inter` typeface from Google Fonts requires an internet connection; system sans-serif fonts serve as the fallback when offline.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.

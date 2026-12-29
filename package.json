@@ -1,7 +1,13 @@
 {
-  "name": "focusflow_project",
+  "name": "daymark",
   "version": "1.0.0",
   "type": "module",
+  "description": "A modern, frontend-only personal productivity and focus management application built with React, Vite, and Tailwind CSS.",
+  "author": "Gaurav Khobragade",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gauravk032002/Daymark"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -9,9 +15,7 @@
     "test": "node --test tests/*.test.js"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "license": "MIT",
   "dependencies": {
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
