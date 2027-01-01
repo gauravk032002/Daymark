@@ -11,8 +11,10 @@ import {
   Sun,
   Moon,
   X,
+  Keyboard,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { SIDEBAR_SHORTCUTS_BY_ROUTE } from '../../utils/shortcutUtils';
 import { BrandMark } from '../ui/BrandMark';
 
 const NAV_ITEMS = [
@@ -25,7 +27,7 @@ const NAV_ITEMS = [
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
-export function Sidebar({ isOpen, onClose }) {
+export function Sidebar({ isOpen, onClose, onOpenShortcuts }) {
   const { settings, toggleTheme } = useApp();
   const isDark = settings.theme === 'dark';
 
@@ -56,6 +58,15 @@ export function Sidebar({ isOpen, onClose }) {
           </div>
           <button
             type="button"
+            onClick={onOpenShortcuts}
+            className="hidden h-8 w-8 items-center justify-center rounded-md text-dm-muted transition-colors duration-150 hover:bg-dm-hover hover:text-dm-text lg:inline-flex"
+            aria-label="Keyboard shortcuts"
+            title="Keyboard shortcuts"
+          >
+            <Keyboard className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
             onClick={onClose}
             className="flex h-9 w-9 items-center justify-center rounded-md text-dm-muted transition-colors duration-150 hover:bg-dm-hover hover:text-dm-text lg:hidden"
             aria-label="Close navigation menu"
@@ -73,6 +84,7 @@ export function Sidebar({ isOpen, onClose }) {
         <nav className="space-y-1" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
+            const shortcutKey = SIDEBAR_SHORTCUTS_BY_ROUTE[item.to];
             return (
               <NavLink
                 key={item.to}
@@ -101,6 +113,17 @@ export function Sidebar({ isOpen, onClose }) {
                       }`}
                     />
                     <span className="truncate">{item.label}</span>
+                    {shortcutKey ? (
+                      <kbd
+                        className={`ml-auto hidden rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium lg:inline-flex ${
+                          isActive
+                            ? 'border-dm-accent/30 bg-dm-bg/60 text-dm-accent-text'
+                            : 'border-dm-border bg-dm-bg text-dm-muted'
+                        }`}
+                      >
+                        {shortcutKey}
+                      </kbd>
+                    ) : null}
                   </>
                 )}
               </NavLink>

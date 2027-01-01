@@ -23,6 +23,34 @@ Try Daymark live: **[https://daymark-five-wine.vercel.app/](https://daymark-five
 - **Focus History (`/history`)**: Summary metrics (`Total Focus Time`, `Total Sessions`, `Today's Focus`, `Average Session`), `All Time` / `Today` / `Last 7 Days` filters, and a grouped chronological daily timeline.
 - **Productivity Analytics (`/analytics`)**: `Last 7 Days`, `Last 14 Days`, and `Last 30 Days` date ranges, theme-aware Recharts bar chart, task completion rate, priority breakdown, and most productive day summary.
 - **Settings (`/settings`)**: Customize Pomodoro durations, switch between **Modern Dark** and **Warm Light** themes, and reset all local application data with explicit confirmation.
+- **Mini Zen Mode**: Full-screen distraction-free focus overlay with a circular progress timer, current session title, mode switching, and keyboard hints.
+- **Keyboard Shortcuts**: Global single-key shortcuts for navigation, timer control, and Zen Mode, plus a quick-reference shortcuts dialog.
+
+---
+
+## Keyboard Shortcuts & Mini Zen Mode
+
+### Mini Zen Mode
+
+Press `Z` (or click the **Zen Mode** control on the Dashboard or Timer page) to open a full-screen, distraction-free focus overlay above the current route:
+
+- **Circular Countdown Timer**: Large `MM:SS` countdown with an animated progress ring and elapsed indicator.
+- **Session Context & Modes**: Displays the active focus session title and lets you switch between **Focus**, **Short Break**, and **Long Break** modes.
+- **Full Timer Controls**: Start, Pause, Resume, and Reset controls backed by the shared timer state, with subtle `Space` and `Esc` hints.
+- **Theme & Responsive Support**: Works in both **Modern Dark** and **Warm Light** themes across desktop and mobile viewports.
+
+### Keyboard Shortcuts
+
+Click the keyboard icon in the sidebar (desktop) or top header (mobile) to open the shortcuts guide at any time.
+
+| Shortcut | Action |
+| :--- | :--- |
+| `D` | Open Dashboard |
+| `T` | Open Tasks |
+| `F` | Open Timer |
+| `Z` | Toggle Mini Zen Mode |
+| `Space` | Start / Pause timer |
+| `Esc` | Close the topmost overlay or exit Zen Mode |
 
 ---
 
@@ -123,16 +151,21 @@ npm run dev
 │   │   ├── tasks/
 │   │   │   ├── TaskFormModal.jsx
 │   │   │   └── TaskItem.jsx
+│   │   ├── timer/
+│   │   │   └── ZenModeOverlay.jsx
 │   │   └── ui/
 │   │       ├── Badge.jsx
 │   │       ├── BrandMark.jsx
 │   │       ├── Card.jsx
 │   │       ├── ConfirmModal.jsx
 │   │       ├── EmptyState.jsx
-│   │       └── ProgressBar.jsx
+│   │       ├── ProgressBar.jsx
+│   │       └── ShortcutsModal.jsx
 │   ├── context/
 │   │   ├── AppContext.jsx
 │   │   └── TimerContext.jsx
+│   ├── hooks/
+│   │   └── useGlobalShortcuts.js
 │   ├── pages/
 │   │   ├── AnalyticsPage.jsx
 │   │   ├── DashboardPage.jsx
@@ -146,6 +179,7 @@ npm run dev
 │       ├── dateUtils.js
 │       ├── sessionUtils.js
 │       ├── settingsUtils.js
+│       ├── shortcutUtils.js
 │       ├── storage.js
 │       └── taskUtils.js
 └── tests/
@@ -153,6 +187,7 @@ npm run dev
     ├── dateUtils.test.js
     ├── sessionUtils.test.js
     ├── settingsUtils.test.js
+    ├── shortcutUtils.test.js
     ├── storage.test.js
     └── taskUtils.test.js
 ```

@@ -7,11 +7,14 @@ import {
   X,
   Clock,
   ArrowRight,
+  Maximize2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { TIMER_MODES, useTimer } from '../context/TimerContext';
+import { useZenMode } from '../components/layout/Layout';
 import { formatClock, formatDuration } from '../utils/dateUtils';
 import { getSessionSummary } from '../utils/sessionUtils';
+import { getTimerShortcutHint } from '../utils/shortcutUtils';
 import { PageHeader } from '../components/layout/PageHeader';
 import { Badge } from '../components/ui/Badge';
 
@@ -26,6 +29,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export function TimerPage() {
   const { tasks, sessions, settings } = useApp();
+  const { openZenMode } = useZenMode();
   const {
     mode,
     status,
@@ -68,11 +72,21 @@ export function TimerPage() {
         title="Pomodoro Timer"
         description="A calm, accurate workspace for deep work and intentional breaks."
         action={
-          <Link to="/history" className="dm-btn-secondary w-full sm:w-auto">
-            <Clock className="h-4 w-4" />
-            <span>Focus History</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onClick={openZenMode}
+              className="dm-btn-secondary w-full sm:w-auto"
+            >
+              <Maximize2 className="h-4 w-4" />
+              <span>Zen Mode</span>
+            </button>
+            <Link to="/history" className="dm-btn-secondary w-full sm:w-auto">
+              <Clock className="h-4 w-4" />
+              <span>Focus History</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         }
       />
 
@@ -260,6 +274,10 @@ export function TimerPage() {
             <span>Reset</span>
           </button>
         </div>
+
+        <p className="mt-3 text-center text-xs font-medium text-dm-muted">
+          {getTimerShortcutHint(status)}
+        </p>
 
         {/* Supporting Session Information Strip */}
         <div className="mt-10 border-y border-dm-border py-5">

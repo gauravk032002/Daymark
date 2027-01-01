@@ -10,13 +10,16 @@ import {
   RotateCcw,
   Target,
   BarChart2,
+  Maximize2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { TIMER_MODES, useTimer } from '../context/TimerContext';
+import { useZenMode } from '../components/layout/Layout';
 import { formatClock, formatDisplayDate, formatDuration } from '../utils/dateUtils';
 import { countTasksCompletedToday } from '../utils/taskUtils';
 import { getSessionSummary } from '../utils/sessionUtils';
 import { getDailyFocusSeries, getUpcomingTasks } from '../utils/analyticsUtils';
+import { getTimerShortcutHint } from '../utils/shortcutUtils';
 import { Card } from '../components/ui/Card';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Badge } from '../components/ui/Badge';
@@ -51,6 +54,7 @@ function getDailyMessage({ pendingTasks, completedToday, todayMinutes }) {
 
 export function DashboardPage() {
   const { tasks, sessions, goals, settings, toggleTask } = useApp();
+  const { openZenMode } = useZenMode();
   const {
     mode,
     status,
@@ -188,9 +192,20 @@ export function DashboardPage() {
                 {TIMER_MODES[mode]?.label}
               </h2>
             </div>
-            <Badge variant={status === 'running' ? 'success' : status === 'paused' ? 'medium' : 'neutral'}>
-              {TIMER_STATUS_LABEL[status] || 'Ready'}
-            </Badge>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={openZenMode}
+                className="flex h-8 w-8 items-center justify-center rounded-md text-dm-muted transition-colors duration-150 hover:bg-dm-hover hover:text-dm-text"
+                aria-label="Open Mini Zen Mode"
+                title="Open Mini Zen Mode (Z)"
+              >
+                <Maximize2 className="h-4 w-4" />
+              </button>
+              <Badge variant={status === 'running' ? 'success' : status === 'paused' ? 'medium' : 'neutral'}>
+                {TIMER_STATUS_LABEL[status] || 'Ready'}
+              </Badge>
+            </div>
           </div>
 
           <div className="my-8 text-center">
@@ -241,6 +256,10 @@ export function DashboardPage() {
                 <span>Reset</span>
               </button>
             </div>
+
+            <p className="text-center text-xs font-medium text-dm-muted">
+              {getTimerShortcutHint(status)}
+            </p>
 
             <div className="flex items-center justify-between border-t border-dm-border pt-3.5 text-sm">
               <span className="text-[13px] text-dm-muted">Switch modes &amp; label sessions</span>
