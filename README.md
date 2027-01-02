@@ -17,7 +17,7 @@ Try Daymark live: **[https://daymark-five-wine.vercel.app/](https://daymark-five
 ## Key Features
 
 - **Dashboard (`/`)**: Time-of-day greeting, daily productivity pulse strip, Focus Studio timer controls, scannable Today's Tasks checklist with inline completion, Daily Goals progress meters, Weekly Productivity bar chart, and Recent Sessions timeline.
-- **My Tasks (`/tasks`)**: Create, edit, and delete tasks (with confirmation modal), set priority (`Low`, `Medium`, `High`) and due dates, mark tasks complete/incomplete, search by title, and filter by status and priority.
+- **My Tasks (`/tasks`)**: Create, edit, and delete tasks (with a confirmation modal and a bottom notification offering a 5-second **Undo** window to restore the deleted task with its original details and list position, or dismiss without restoring), set priority (`Low`, `Medium`, `High`) and due dates, mark tasks complete/incomplete, search by title, and filter by status and priority.
 - **Pomodoro Timer (`/timer`)**: Focus (`25m`), Short Break (`5m`), and Long Break (`15m`) modes with an SVG circular progress ring, Start/Pause/Resume/Reset controls, optional session intention label, background-tab accuracy via `Date.now()` target timestamps, persistence across route navigation, and automatic focus-session logging (without auto-starting the next session).
 - **Daily Goals (`/goals`)**: Configure daily focus-time and completed-task targets with circular progress rings, remaining-work summary, and input validation.
 - **Focus History (`/history`)**: Summary metrics (`Total Focus Time`, `Total Sessions`, `Today's Focus`, `Average Session`), `All Time` / `Today` / `Last 7 Days` filters, and a grouped chronological daily timeline.
