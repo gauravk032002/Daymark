@@ -82,3 +82,18 @@ export function validateGoalsInput({ dailyFocusMinutes, dailyCompletedTasks }) {
 
   return errors;
 }
+
+/**
+ * Restores an exact task object at its original index without mutating the tasks array.
+ * Clamps invalid indices and prevents duplicate insertion by task ID.
+ */
+export function restoreTaskAtIndex(tasks, task, index) {
+  if (!Array.isArray(tasks)) return tasks;
+  if (!task || typeof task !== 'object' || typeof task.id !== 'string') return tasks;
+  if (tasks.some((item) => item.id === task.id)) return tasks;
+
+  const numericIndex = Number.isInteger(index) ? index : 0;
+  const safeIndex = Math.min(Math.max(0, numericIndex), tasks.length);
+
+  return [...tasks.slice(0, safeIndex), task, ...tasks.slice(safeIndex)];
+}

@@ -5,6 +5,7 @@ import {
   countTasksCompletedToday,
   validateTaskInput,
   validateGoalsInput,
+  restoreTaskAtIndex,
 } from '../src/utils/taskUtils.js';
 
 const SAMPLE_TASKS = [
@@ -77,4 +78,70 @@ test('validateGoalsInput validates ranges and integer values', () => {
 
   const good = validateGoalsInput({ dailyFocusMinutes: 120, dailyCompletedTasks: 5 });
   assert.deepEqual(good, {});
+});
+
+test('restoreTaskAtIndex restores exact task at beginning, middle, and end without mutating original array', () => {
+  const original = [SAMPLE_TASKS[0], SAMPLE_TASKS[2]];
+  const middleTask = SAMPLE_TASKS[1];
+
+  const atBeginning = restoreTaskAtIndex(original, middleTask, 0);
+  assert.deepEqual(
+    atBeginning.map((t) => t.id),
+    ['t2', 't1', 't3']
+  );
+  assert.strictEqual(atBeginning[0], middleTask);
+
+  const atMiddle = restoreTaskAtIndex(original, middleTask, 1);
+  assert.deepEqual(
+    atMiddle.map((t) => t.id),
+    ['t1', 't2', 't3']
+  );
+  assert.strictEqual(atMiddle[1], middleTask);
+
+  const atEnd = restoreTaskAtIndex(original, middleTask, 2);
+  assert.deepEqual(
+    atEnd.map((t) => t.id),
+    ['t1', 't3', 't2']
+  );
+
+  // Original array remains unmodified
+  assert.deepEqual(
+    original.map((t) => t.id),
+    ['t1', 't3']
+  );
+});
+
+test('restoreTaskAtIndex clamps invalid indices, handles empty arrays, and prevents duplicate IDs', () => {
+  const task = SAMPLE_TASKS[0];
+
+  // Empty array
+  const fromEmpty = restoreTaskAtIndex([], task, 3);
+  assert.deepEqual(fromEmpty, [task]);
+
+  // Negative and out-of-range indices
+  const clampedStart = restoreTaskAtIndex([SAMPLE_TASKS[1]], task, -5);
+  assert.deepEqual(
+    clampedStart.map((t) => t.id),
+    ['t1', 't2']
+  );
+
+  const clampedEnd = restoreTaskAtIndex([SAMPLE_TASKS[1]], task, 99);
+  assert.deepEqual(
+    clampedEnd.map((t) => t.id),
+    ['t2', 't1']
+  );
+
+  const nonInteger = restoreTaskAtIndex([SAMPLE_TASKS[1]], task, NaN);
+  assert.deepEqual(
+    nonInteger.map((t) => t.id),
+    ['t1', 't2']
+  );
+
+  // Duplicate ID prevention
+  const duplicate = restoreTaskAtIndex(SAMPLE_TASKS, task, 0);
+  assert.equal(duplicate.length, SAMPLE_TASKS.length);
+  assert.deepEqual(
+    duplicate.map((t) => t.id),
+    ['t1', 't2', 't3']
+  );
 });

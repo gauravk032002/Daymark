@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   CheckSquare,
@@ -22,7 +22,7 @@ const STATUS_TABS = [
 ];
 
 export function TasksPage() {
-  const { tasks, addTask, updateTask, deleteTask, toggleTask } = useApp();
+  const { tasks, addTask, updateTask, deleteTask, restoreTask, toggleTask } = useApp();
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -31,6 +31,18 @@ export function TasksPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [taskToDelete, setTaskToDelete] = useState(null);
+  const [pendingUndo, setPendingUndo] = useState(null);
+
+  const undoTimeoutRef = useRef(null);
+  const undoTokenRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      if (undoTimeoutRef.current) {
+        window.clearTimeout(undoTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const totalCount = tasks.length;
   const completedCount = tasks.filter((t) => t.completed).length;
@@ -69,10 +81,52 @@ export function TasksPage() {
   }
 
   function handleConfirmDelete() {
-    if (taskToDelete) {
-      deleteTask(taskToDelete.id);
-      setTaskToDelete(null);
+    if (!taskToDelete) return;
+
+    const taskSnapshot = taskToDelete;
+    const originalIndex = tasks.findIndex((t) => t.id === taskSnapshot.id);
+
+    deleteTask(taskSnapshot.id);
+    setTaskToDelete(null);
+
+    if (undoTimeoutRef.current) {
+      window.clearTimeout(undoTimeoutRef.current);
     }
+
+    const token = undoTokenRef.current + 1;
+    undoTokenRef.current = token;
+
+    setPendingUndo({
+      task: taskSnapshot,
+      index: originalIndex === -1 ? 0 : originalIndex,
+      token,
+    });
+
+    undoTimeoutRef.current = window.setTimeout(() => {
+      undoTimeoutRef.current = null;
+      setPendingUndo((current) => (current?.token === token ? null : current));
+    }, 5000);
+  }
+
+  function handleUndoDelete() {
+    if (!pendingUndo) return;
+    const { task, index } = pendingUndo;
+
+    if (undoTimeoutRef.current) {
+      window.clearTimeout(undoTimeoutRef.current);
+      undoTimeoutRef.current = null;
+    }
+
+    setPendingUndo(null);
+    restoreTask(task, index);
+  }
+
+  function handleDismissUndo() {
+    if (undoTimeoutRef.current) {
+      window.clearTimeout(undoTimeoutRef.current);
+      undoTimeoutRef.current = null;
+    }
+    setPendingUndo(null);
   }
 
   function handleClearFilters() {
@@ -322,7 +376,7 @@ export function TasksPage() {
         title="Delete task?"
         message={
           taskToDelete
-            ? `Are you sure you want to delete "${taskToDelete.title}"? This action cannot be undone.`
+            ? `Are you sure you want to delete "${taskToDelete.title}"? The task will be deleted. You can undo this action within 5 seconds after confirming.`
             : ''
         }
         confirmLabel="Delete"
@@ -331,6 +385,34 @@ export function TasksPage() {
         onConfirm={handleConfirmDelete}
         onCancel={() => setTaskToDelete(null)}
       />
+
+      {/* Task Deleted Undo Toast */}
+      {pendingUndo ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 left-4 right-4 z-40 flex items-center justify-between gap-4 rounded-lg border border-dm-border bg-dm-card px-4 py-3 shadow-lg sm:left-auto sm:right-6 sm:min-w-[300px]"
+        >
+          <span className="text-sm font-medium text-dm-text">Task deleted</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleUndoDelete}
+              className="rounded-md px-2.5 py-1 text-sm font-semibold text-dm-accent-text transition-colors duration-150 hover:bg-dm-accent-soft"
+            >
+              Undo
+            </button>
+            <button
+              type="button"
+              onClick={handleDismissUndo}
+              className="flex h-8 w-8 items-center justify-center rounded-md text-dm-muted transition-colors duration-150 hover:bg-dm-hover hover:text-dm-text"
+              aria-label="Dismiss notification"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

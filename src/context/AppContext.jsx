@@ -12,6 +12,7 @@ import {
   isValidSettings,
 } from '../utils/storage';
 import { getLocalDateString } from '../utils/dateUtils';
+import { restoreTaskAtIndex } from '../utils/taskUtils';
 
 const AppContext = createContext(null);
 
@@ -114,6 +115,10 @@ export function AppProvider({ children }) {
     setTasks((prev) => prev.filter((task) => task.id !== id));
   }
 
+  function restoreTask(task, index) {
+    setTasks((prev) => restoreTaskAtIndex(prev, task, index));
+  }
+
   function toggleTask(id) {
     setTasks((prev) =>
       prev.map((task) => {
@@ -185,6 +190,7 @@ export function AppProvider({ children }) {
     addTask,
     updateTask,
     deleteTask,
+    restoreTask,
     toggleTask,
     addFocusSession,
     updateGoals,
